@@ -1,0 +1,5 @@
+yt-dlp -f 251 -x --audio-format m4a "<URL>"
+
+ffmpeg -i "song.m4a" -i "pic.webp" -c:a copy -c:v mjpeg -disposition:v attached_pic "output.m4a"
+
+ffmpeg -i source.m4a -i target.m4a -map 1 -map 0:v -c copy -map_metadata 1 -disposition:v:0 attached_pic output.m4a
